@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0a1028">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Состав и функции крови — тест</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1028;--panel:#162442;--ink:#f2f6ff;--muted:#b6c5df;--blue:#52d5ff;--purple:#bda0ff;--green:#70e8ba;--gold:#ffd36b;--red:#ff8ba0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse at 90% 0,#30205c,transparent 50%),radial-gradient(ellipse at 0 70%,#123e5c,transparent 45%),var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;min-height:100vh;min-height:100dvh;-webkit-text-size-adjust:100%}
+main{max-width:850px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(50px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+header{padding:25px 0 12px;position:relative}
+h1{font-size:clamp(27px,5vw,44px);line-height:1.12;margin:10px 0 12px}
+h2{font-size:24px;margin:0 0 14px}
+p{margin:8px 0 14px}
+.eyebrow{color:var(--blue);font-size:13px;font-weight:800;letter-spacing:1.4px}
+.muted{color:var(--muted);font-size:14px}
+.panel{background:linear-gradient(145deg,#19294b,#111c36);border:1px solid #415481;border-radius:22px;padding:24px;margin:18px 0;box-shadow:0 15px 45px #0003}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{border:1px solid #3d5178;background:#101c36;border-radius:14px;padding:12px;min-width:0}
+.stat b{font-size:24px;display:block;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+label{display:block;font-weight:650;margin:16px 0 6px}
+input{width:100%;padding:13px 14px;border:1px solid #55688f;border-radius:12px;background:#0d1932;color:white;font-size:16px;font-family:inherit;-webkit-appearance:none;appearance:none}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button{font:inherit;font-weight:750;border:0;border-radius:12px;padding:13px 19px;cursor:pointer;background:var(--blue);color:#071b2d;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+button.secondary{border:1px solid #697dab;color:var(--ink);background:#253657}
+button:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.actions button{flex:1;min-width:125px}
+.note{padding:12px 14px;background:#2b2a3b;border-left:3px solid var(--gold);border-radius:7px;color:#ffe3a0;font-size:14px}
+.error{color:var(--red);min-height:1.3em}
+.bar{height:8px;background:#293a5d;border-radius:20px;overflow:hidden}
+.bar i{display:block;background:linear-gradient(90deg,var(--blue),var(--purple));height:100%;width:0;transition:width .2s}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;position:sticky;top:0;z-index:3;background:#0b142deb;padding:12px 0;backdrop-filter:blur(8px)}
+.timer{font-weight:850;font-size:30px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.timer.urgent{color:var(--red)}
+.options{display:grid;gap:12px;margin:22px 0}
+.option{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid #53658b;background:#101b35;color:white;font-weight:550;min-height:59px}
+#quiz, #quiz *{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+.option span{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:9px;background:#304366;color:#c9eaff}
+.option.selected{background:#183b58;border:2px solid var(--blue);padding:12px 18px}
+.option.selected span{background:var(--blue);color:#091a2c}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.nav button{padding:0;width:37px;height:37px;background:#253657;color:white;border:1px solid #52678b}
+.nav button.done{background:#1c594f;border-color:var(--green)}
+.nav button.current{outline:2px solid var(--gold);outline-offset:1px}
+.score{font-size:64px;line-height:1;color:var(--green);font-weight:850;letter-spacing:-3px}
+.report{display:grid;gap:8px;margin:16px 0}
+.report div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #344463}
+.report strong{text-align:right}
+.log{max-height:180px;overflow:auto;color:var(--muted);font-size:14px}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+svg{width:100%;max-height:95px;margin-top:5px}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:28px}
+.modal-overlay{position:fixed;inset:0;background:rgba(5,10,24,0.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal-box{background:linear-gradient(145deg,#19294b,#111c36);border:1px solid #415481;border-radius:18px;padding:24px;max-width:400px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,0.5)}
+.modal-box h3{margin:0 0 10px;font-size:20px}
+.modal-box p{margin:0 0 20px;color:var(--muted);font-size:15px}
+.cert-wrap{margin:18px 0;padding:12px;border:1px solid #3d5178;border-radius:14px;background:#0d1730}
+.cert-wrap canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.45)}
+.cert-badge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 12px;border-radius:999px;background:#162d4c;border:1px solid #3e6896;font-size:13px;color:var(--gold);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(max-width:480px){
+  .panel{padding:17px}
+  .stat b{font-size:21px}
+  .stat span{font-size:12px}
+  .stat{padding:9px}
+  h2{font-size:21px}
+  .top{flex-wrap:wrap}
+  .timer{font-size:27px}
+}
+</style>
+</head>
+<body>
+<main>
+  <!-- Шапка страницы -->
+  <header>
+    <div class="eyebrow">БИОЛОГИЯ · 8 КЛАСС</div>
+    <h1>Состав и функции крови</h1>
+    <p class="muted">Плазма · Эритроциты · Лейкоциты · Тромбоциты</p>
+    <svg viewBox="0 0 720 85" aria-hidden="true">
+      <defs>
+        <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#56d8ff"/>
+          <stop offset="35%" stop-color="#c195ff"/>
+          <stop offset="70%" stop-color="#ff8ba0"/>
+          <stop offset="100%" stop-color="#70e8ba"/>
+        </linearGradient>
+      </defs>
+      <g id="bloodArt"></g>
+    </svg>
+  </header>
+
+  <!-- Экран приветствия -->
+  <section id="welcome" class="panel">
+    <h2>Перед началом</h2>
+    <div id="jsDisabledWarn" class="note" style="border-left-color:#ff8ba0;color:#ffd4de;margin-bottom:16px">
+      <strong>На iPhone / iPad заблокирован запуск скриптов.</strong><br>
+      Если вы открыли этот файл прямо внутри WhatsApp, Telegram или приложения «Файлы», iOS отключает кнопки.<br>
+      Нажмите кнопку <strong>«Поделиться» (квадрат со стрелкой вверх) → «Открыть в Safari»</strong> (или откройте тест по веб-ссылке).
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4:00</b><span>минуты</span></div>
+      <div class="stat"><b>10</b><span>вопросов</span></div>
+      <div class="stat"><b>10</b><span>баллов</span></div>
+    </div>
+    <form id="startForm" novalidate>
+      <label for="student">Фамилия и имя ученика</label>
+      <input id="student" required maxlength="100" autocomplete="off" placeholder="Введите фамилию и имя">
+      <label for="teacher">Номер WhatsApp учителя</label>
+      <input id="teacher" required type="tel" inputmode="tel" autocomplete="off" placeholder="Например, +7 700 000 00 00" maxlength="25">
+      <p class="muted">Номер вводится самостоятельно. Для Казахстана номер с 8 будет преобразован в +7.</p>
+      <div class="note">Каждый правильный ответ — 1 балл. Тест можно пройти <strong>только один раз</strong> — повторная попытка для того же ученика заблокирована. Уходы со страницы учитываются отдельно, без автоматического штрафа.</div>
+      <p id="storageWarning" class="error" role="alert"></p>
+      <button id="startBtn" type="submit" style="width:100%">Начать тест</button>
+    </form>
+  </section>
+
+  <!-- Экран прохождения теста -->
+  <section id="quiz" hidden>
+    <div class="top">
+      <div>
+        <div class="eyebrow">ОСТАЛОСЬ ВРЕМЕНИ</div>
+        <div class="timer" id="timer">04:00</div>
+      </div>
+      <div class="muted">Попытка: <strong id="attempt"></strong><br>Уходы: <strong id="leaves"></strong></div>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+    <div class="panel">
+      <div class="eyebrow" id="counter"></div>
+      <h2 id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="muted" id="answered"></div>
+      <div class="actions">
+        <button id="next">Далее →</button>
+      </div>
+      <div id="nav" class="nav" aria-label="Номера вопросов"></div>
+      <button id="finish" class="secondary" style="width:100%">Завершить тест</button>
+    </div>
+    <div class="note" id="liveNote">Таймер продолжает работать при уходе со страницы. По истечении времени ответы проверяются автоматически.</div>
+  </section>
+
+  <!-- Экран результата -->
+  <section id="result" hidden class="panel">
+    <div class="eyebrow">РЕЗУЛЬТАТ ТЕСТИРОВАНИЯ</div>
+    <h2 id="resultName"></h2>
+    <div class="score" id="score"></div>
+    <p id="reason" class="muted"></p>
+
+    <div class="cert-wrap">
+      <canvas id="certCanvas" aria-label="Защищённая картинка-сертификат результата"></canvas>
+      <div class="cert-badge">Проверочный код: <strong id="checkCodeText">CHK-0000-0000</strong></div>
+    </div>
+    <div id="report" class="report"></div>
+    <div class="note">
+      <strong>Защита от подделки:</strong> результат оформлен в виде защищённой картинки-сертификата с водяными знаками и проверочным кодом <code>CHK-XXXX-XXXX</code>. Нажмите «Копировать картинку» и вставьте её в чат учителю (Ctrl+V).
+    </div>
+    <details>
+      <summary>Журнал уходов</summary>
+      <div id="log" class="log"></div>
+    </details>
+    <div class="actions">
+      <button id="copyImg">Копировать картинку</button>
+    </div>
+    <p id="sendStatus" class="muted">Нажмите «Копировать картинку», чтобы скопировать сертификат в буфер обмена.</p>
+    <button id="retry" class="secondary" style="width:100%;margin-top:10px">Другой ученик</button>
+  </section>
+
+  <footer>Учебный тест по теме «Состав и функции крови». Данные сохраняются только в этом браузере.</footer>
+</main>
+
+<!-- Кастомное окно подтверждения завершения теста -->
+<div id="confirmModal" class="modal-overlay" hidden>
+  <div class="modal-box">
+    <h3>Завершить тест?</h3>
+    <p>Есть вопросы без ответа. Вы уверены, что хотите завершить тестирование?</p>
+    <div class="actions" style="margin-top:0">
+      <button id="modalCancel" class="secondary">Отмена</button>
+      <button id="modalConfirm">Завершить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// Если скрипт запустился — сразу скрываем предупреждение о блокировке JS на iOS
+(function () {
+  var warn = document.getElementById('jsDisabledWarn');
+  if (warn) warn.style.display = 'none';
+})();
+
+// Глобальный перехват ошибок для диагностики на мобильных устройствах
+window.onerror = function (msg) {
+  var el = document.getElementById('storageWarning');
+  if (el) el.textContent = 'Ошибка браузера: ' + msg;
+};
+
+// База из 50 вопросов по теме «Состав и функции крови» (8 класс)
+const Q_BANK = [
+  ['Какая жидкая часть крови составляет около 55% её объёма и на 90% состоит из воды?', ['Сыворотка', 'Плазма', 'Лимфа', 'Тканевая жидкость'], 1],
+  ['Какую основную функцию выполняют эритроциты?', ['Перенос кислорода от лёгких к тканям', 'Участие в свёртывании крови', 'Выработка антител', 'Фагоцитоз бактерий'], 0],
+  ['Какой белок эритроцитов содержит железо и придаёт крови красный цвет?', ['Фибриноген', 'Альбумин', 'Гемоглобин', 'Инсулин'], 2],
+  ['Какие клетки крови защищают организм от возбудителей инфекций и чужеродных тел?', ['Эритроциты', 'Тромбоциты', 'Лейкоциты', 'Остеоциты'], 2],
+  ['Какую роль в организме играют тромбоциты (кровяные пластинки)?', ['Транспортируют углекислый газ', 'Обеспечивают свёртывание крови при повреждении сосуда', 'Поддерживают постоянную температуру тела', 'Переносят питательные вещества'], 1],
+  ['В каком органе у взрослого человека образуются эритроциты, лейкоциты и тромбоциты?', ['В печени', 'В почках', 'В красном костном мозге', 'В селезёнке'], 2],
+  ['Какой белок плазмы превращается в нерастворимые нити фибрина при образовании тромба?', ['Гемоглобин', 'Фибриноген', 'Глобулин', 'Коллаген'], 1],
+  ['Какая особенность строения зрелых эритроцитов человека позволяет им переносить больше кислорода?', ['Наличие нескольких ядер', 'Способность к активному движению ложноножками', 'Отсутствие ядра и двояковогнутая форма диска', 'Крупные размеры'], 2],
+  ['Как называется процесс поглощения и переваривания микробов лейкоцитами?', ['Фагоцитоз', 'Гемолиз', 'Диффузия', 'Осмос'], 0],
+  ['Какая функция крови заключается в поддержании постоянства температуры тела и распределении тепла?', ['Защитная', 'Дыхательная', 'Терморегуляторная', 'Выделительная'], 2],
+  ['Какова примерная средняя продолжительность жизни эритроцитов человека?', ['7–10 дней', '30–40 дней', '100–120 дней', '1–2 года'], 2],
+  ['В каком органе преимущественно разрушаются старые эритроциты?', ['В лёгких', 'В селезёнке и печени', 'В желудке', 'В поджелудочной железе'], 1],
+  ['Что составляет около 45% объёма крови человека?', ['Вода', 'Плазма', 'Форменные элементы (клетки крови)', 'Лимфа'], 2],
+  ['Какой ион металла необходим для процесса свёртывания крови?', ['Натрий (Na⁺)', 'Калий (K⁺)', 'Кальций (Ca²⁺)', 'Магний (Mg²⁺)'], 2],
+  ['Какой витамин необходим для синтеза факторов свёртывания крови в печени?', ['Витамин A', 'Витамин C', 'Витамин D', 'Витамин K'], 3],
+  ['Как называется состояние, при котором в крови снижается количество эритроцитов или гемоглобина?', ['Лейкоз', 'Анемия (малокровие)', 'Гемофилия', 'Тромбоз'], 1],
+  ['Какое наследственное заболевание характеризуется нарушением свёртываемости крови?', ['Анемия', 'Гипертония', 'Гемофилия', 'Атеросклероз'], 2],
+  ['Как называется соединение гемоглобина с кислородом?', ['Карбгемоглобин', 'Оксигемоглобин', 'Карбоксигемоглобин', 'Метгемоглобин'], 1],
+  ['Как называется прочное соединение гемоглобина с угарным газом (CO)?', ['Оксигемоглобин', 'Карбоксигемоглобин', 'Карбгемоглобин', 'Фибрин'], 1],
+  ['Какая функция крови обеспечивает перенос гормонов от желёз внутренней секреции к органам-мишеням?', ['Дыхательная', 'Гуморальная', 'Защитная', 'Механическая'], 1],
+  ['К какому типу тканей относится кровь?', ['К эпителиальной', 'К мышечной', 'К нервной', 'К соединительной'], 3],
+  ['Какова примерная концентрация поваренной соли (NaCl) в плазме крови человека?', ['0,09%', '0,9%', '5%', '9%'], 1],
+  ['Что произойдёт с эритроцитами, если их поместить в дистиллированную воду?', ['Они сморщатся', 'Они набухнут и лопнут (гемолиз)', 'Они начнут делиться', 'Ничего не изменится'], 1],
+  ['Что произойдёт с эритроцитами в сильно солёном (гипертоническом) растворе?', ['Они лопнут', 'Они потеряют воду и сморщатся', 'Они увеличатся вдвое', 'Они превратятся в лейкоциты'], 1],
+  ['Какая плазма крови называется сывороткой?', ['Плазма, очищенная от воды', 'Плазма, лишённая белка фибриногена', 'Плазма с повышенным содержанием эритроцитов', 'Плазма после замораживания'], 1],
+  ['Кто из учёных открыл явление фагоцитоза?', ['И. П. Павлов', 'И. И. Мечников', 'Н. И. Пирогов', 'К. Ландштейнер'], 1],
+  ['Какое свойство характерно для лейкоцитов?', ['Отсутствие ядра', 'Способность к амёбоидному движению и выходу из сосудов', 'Двояковогнутая форма', 'Участие в образовании тромба'], 1],
+  ['Сколько групп крови существует в системе AB0?', ['2', '3', '4', '6'], 2],
+  ['Кто открыл группы крови человека по системе AB0?', ['Луи Пастер', 'Карл Ландштейнер', 'Илья Мечников', 'Уильям Гарвей'], 1],
+  ['Какие агглютиногены (антигены) есть на поверхности эритроцитов у человека с IV группой крови (AB)?', ['Только A', 'Только B', 'И A, и B', 'Ни A, ни B'], 2],
+  ['Какие агглютинины (антитела) содержатся в плазме крови I группы (0)?', ['Только α', 'Только β', 'И α, и β', 'Отсутствуют'], 2],
+  ['Что такое резус-фактор (Rh)?', ['Особый вид лейкоцитов', 'Особый белок на поверхности эритроцитов', 'Витамин в плазме крови', 'Гормон щитовидной железы'], 1],
+  ['Как называется процесс склеивания эритроцитов при переливании несовместимой крови?', ['Фагоцитоз', 'Агглютинация', 'Гемостаз', 'Пиноцитоз'], 1],
+  ['Какая примерная общая масса крови составляет у взрослого человека?', ['Около 1–2% массы тела', 'Около 7–8% массы тела (4,5–6 литров)', 'Около 15–20% массы тела', 'Около 30% массы тела'], 1],
+  ['Какая из перечисленных функций крови называется питательной (трофической)?', ['Перенос кислорода и углекислого газа', 'Перенос глюкозы, аминокислот и жиров от кишечника к клеткам', 'Удаление мочевины через почки', 'Защита от вирусов'], 1],
+  ['Какая функция крови обеспечивает перенос продуктов распада (мочевины, мочевой кислоты) к почкам?', ['Дыхательная', 'Выделительная', 'Защитная', 'Терморегуляторная'], 1],
+  ['Какие клетки крови вырабатывают антитела (иммуноглобулины)?', ['Эритроциты', 'Тромбоциты', 'Лимфоциты (разновидность лейкоцитов)', 'Остеобласты'], 2],
+  ['Какова примерная продолжительность жизни тромбоцитов?', ['7–10 дней', '3–4 месяца', '1 год', 'Всю жизнь'], 0],
+  ['Сколько лейкоцитов в норме содержится в 1 мм³ (мкл) крови здорового человека?', ['4,5–5 млн', '4–9 тысяч', '150–400 тысяч', '100–200 штук'], 1],
+  ['Сколько эритроцитов в норме содержится в 1 мм³ (мкл) крови взрослого человека?', ['4–9 тысяч', '150–400 тысяч', '4–5,5 млн', '100–200 млн'], 2],
+  ['Сколько тромбоцитов в норме содержится в 1 мм³ (мкл) крови человека?', ['4–9 тысяч', '180–320 тысяч (до 400 тыс.)', '4,5–5 млн', '10–20 млн'], 1],
+  ['Какой белок крови защищает организм от потери жидкости, удерживая воду в сосудах (онкотическое давление)?', ['Гемоглобин', 'Альбумин', 'Миозин', 'Пепсин'], 1],
+  ['Какое вещество образуется при повреждении тромбоцитов и запускает каскад свёртывания крови?', ['Адреналин', 'Тромбопластин', 'Гликоген', 'Желчь'], 1],
+  ['Какой нерастворимый белок образует сетку-основу кровяного сгустка (тромба)?', ['Фибриноген', 'Фибрин', 'Альбумин', 'Кератин'], 1],
+  ['Как называется увеличение числа лейкоцитов в крови (часто при воспалении или инфекции)?', ['Анемия', 'Лейкоцитоз', 'Лейкопения', 'Тромбоз'], 1],
+  ['Какой элемент внутренней среды организма образуется непосредственно из плазмы крови, просачивающейся через капилляры?', ['Слюна', 'Тканевая жидкость', 'Желудочный сок', 'Спинномозговая жидкость'], 1],
+  ['Почему у жителей высокогорья количество эритроцитов в крови обычно выше нормы?', ['Из-за низкой температуры', 'Из-за пониженного содержания кислорода в воздухе', 'Из-за избытка воды', 'Из-за сильного ветра'], 1],
+  ['Какую функцию выполняет естественный антикоагулянт гепарин?', ['Ускоряет образование тромба', 'Препятствует свёртыванию крови внутри неповреждённых сосудов', 'Переносит кислород', 'Убивает бактерии'], 1],
+  ['Какая форма иммунитета связана с выработкой готовых антител или их введением в организм с сывороткой?', ['Только механическая', 'Гуморальный иммунитет', 'Рефлекторная', 'Осмотическая'], 1],
+  ['В каких сосудах кровь проходит через лёгкие, отдавая углекислый газ и насыщаясь кислородом?', ['В капиллярах малого круга кровообращения', 'В венах печени', 'В лимфатических узлах', 'В артериях большого круга'], 0]
+];
+
+const QUIZ_SIZE = 10;
+
+// Перемешивание массива (алгоритм Фишера–Йетса)
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Случайный выбор 10 вопросов из 50 с перемешиванием порядка вариантов ответа
+function pickRandomQuiz() {
+  return shuffle(Q_BANK).slice(0, QUIZ_SIZE).map(item => {
+    const [text, opts, correctIdx] = item;
+    const mapped = opts.map((optText, idx) => ({ optText, isCorrect: idx === correctIdx }));
+    const shuffledOpts = shuffle(mapped);
+    const newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
+    return [text, shuffledOpts.map(o => o.optText), newCorrectIdx];
+  });
+}
+
+// Текущий набор вопросов ученика (загружается из state.questions при восстановлении)
+function currentQ() {
+  return (state && Array.isArray(state.questions) && state.questions.length === QUIZ_SIZE)
+    ? state.questions
+    : Q_BANK.slice(0, QUIZ_SIZE);
+}
+
+const $ = id => document.getElementById(id);
+const PREFIX = 'blood_composition_quiz_v1:';
+const ACTIVE = PREFIX + 'active';
+const memStore = Object.create(null);
+let state = null, key = null, tick = null, away = false, storageOK = true;
+
+function get(k) {
+  try {
+    const v = localStorage.getItem(k);
+    if (v !== null) return JSON.parse(v);
+  } catch (e) {
+    storageOK = false;
+  }
+  return k in memStore ? memStore[k] : null;
+}
+function set(k, v) {
+  memStore[k] = v;
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+    return true;
+  } catch (e) {
+    storageOK = false;
+    return false;
+  }
+}
+function del(k) {
+  delete memStore[k];
+  try { localStorage.removeItem(k); }
+  catch (e) { storageOK = false; }
+}
+try {
+  localStorage.setItem(PREFIX + 'check', '1');
+  localStorage.removeItem(PREFIX + 'check');
+} catch (e) {
+  storageOK = false;
+}
+
+function phone(v) {
+  let s = String(v || '').replace(/\D/g, '');
+  if (s.length === 11 && s[0] === '8') s = '7' + s.slice(1);
+  if (s.length === 10) s = '7' + s;
+  return /^[1-9]\d{9,14}$/.test(s) ? s : null;
+}
+function norm(v) {
+  const clean = String(v || '').trim().replace(/\s+/g, ' ');
+  try { return clean.toLocaleLowerCase('ru'); }
+  catch (e) { return clean.toLowerCase(); }
+}
+function show(id) {
+  ['welcome', 'quiz', 'result'].forEach(x => $(x).hidden = x !== id);
+}
+function save() {
+  if (!state || !key) return;
+  if (!set(key, state)) {
+    if (state.status === 'active') {
+      $('liveNote').textContent = 'Внимание: сохранение недоступно. Учёт попыток после закрытия браузера может быть потерян.';
+    }
+  }
+}
+function fmt(n) {
+  return Number(n).toFixed(1).replace('.', ',');
+}
+function time(ms) {
+  let s = Math.max(0, Math.ceil(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function startNew(name, tel) {
+  key = PREFIX + norm(name);
+  let old = get(key);
+  if (old && old.status === 'finished') {
+    state = old;
+    set(ACTIVE, key);
+    showResult();
+    $('sendStatus').textContent = 'Этот ученик уже прошёл тест. Повторное прохождение заблокировано — показан ваш первый результат.';
+    return;
+  }
+  if (old && old.status === 'active' && Date.now() < old.deadline) {
+    state = old;
+    state.teacher = tel;
+    resume();
+    return;
+  }
+  if (old && old.status === 'active') {
+    old.status = 'finished';
+    old.reason = 'Время истекло';
+    set(key, old);
+    state = old;
+    set(ACTIVE, key);
+    showResult();
+    $('sendStatus').textContent = 'Время вашей попытки уже истекло. Повторное прохождение заблокировано.';
+    return;
+  }
+  state = {
+    name,
+    teacher: tel,
+    attempt: 1,
+    start: Date.now(),
+    deadline: Date.now() + 240000,
+    status: 'active',
+    questions: pickRandomQuiz(),
+    answers: Array(QUIZ_SIZE).fill(null),
+    index: 0,
+    leaves: 0,
+    events: [],
+    away: false,
+    reason: ''
+  };
+  save();
+  set(ACTIVE, key);
+  resume();
+}
+
+$('startForm').addEventListener('submit', e => {
+  e.preventDefault();
+  let name = $('student').value.trim();
+  let tel = phone($('teacher').value);
+  if (name.length < 2 || !tel) {
+    $('storageWarning').textContent = 'Введите имя и корректный номер телефона с кодом страны.';
+    return;
+  }
+  if (!storageOK) {
+    $('storageWarning').textContent = 'В этом режиме браузера сохранение отключено (обычно на iOS при открытии файла локально). Тест запустится, но не закрывайте вкладку до конца.';
+  } else {
+    $('storageWarning').textContent = '';
+  }
+  startNew(name, tel);
+});
+
+function resume() {
+  set(ACTIVE, key);
+  show('quiz');
+  away = Boolean(state.away);
+  if (!document.hidden && document.hasFocus() && away) {
+    away = false;
+    state.away = false;
+    save();
+  }
+  render();
+  updateTimer();
+  clearInterval(tick);
+  if (state.status === 'active') tick = setInterval(updateTimer, 250);
+}
+
+function updateTimer() {
+  if (!state || state.status !== 'active') return;
+  let left = state.deadline - Date.now();
+  $('timer').textContent = time(left);
+  $('timer').classList.toggle('urgent', left <= 30000);
+  if (left <= 0) complete('Время истекло');
+}
+
+function render() {
+  if (state.status !== 'active') return;
+  const Q = currentQ();
+  let i = state.index, q = Q[i];
+  $('attempt').textContent = state.attempt;
+  $('leaves').textContent = state.leaves;
+  $('counter').textContent = `ВОПРОС ${i + 1} ИЗ ${QUIZ_SIZE} · 1 БАЛЛ`;
+  $('question').textContent = q[0];
+  $('options').innerHTML = '';
+
+  q[1].forEach((a, j) => {
+    let b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'option' + (state.answers[i] === j ? ' selected' : '');
+    b.setAttribute('aria-pressed', state.answers[i] === j ? 'true' : 'false');
+    let mark = document.createElement('span');
+    mark.textContent = 'АБВГ'[j];
+    b.appendChild(mark);
+    b.appendChild(document.createTextNode(a));
+    b.onclick = () => {
+      if (Date.now() >= state.deadline) { complete('Время истекло'); return; }
+      state.answers[i] = j;
+      save();
+      render();
+    };
+    $('options').appendChild(b);
+  });
+
+  let done = state.answers.filter(x => x !== null).length;
+  $('answered').textContent = `Отвечено: ${done} из 10`;
+  $('progress').style.width = done * 10 + '%';
+  $('next').textContent = i === 9 ? 'К завершению' : 'Далее →';
+
+  $('nav').innerHTML = '';
+  Q.forEach((_, j) => {
+    let b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = j + 1;
+    b.className = (state.answers[j] !== null ? 'done ' : '') + (j === i ? 'current' : '');
+    b.setAttribute('aria-label', 'Вопрос ' + (j + 1));
+    b.onclick = () => go(j);
+    $('nav').appendChild(b);
+  });
+}
+
+function go(i) {
+  if (!state || state.status !== 'active') return;
+  if (Date.now() >= state.deadline) { complete('Время истекло'); return; }
+  state.index = i;
+  save();
+  render();
+}
+
+$('next').onclick = () => state.index < QUIZ_SIZE - 1 ? go(state.index + 1) : $('finish').focus();
+$('finish').onclick = () => {
+  if (state.answers.includes(null)) {
+    $('confirmModal').hidden = false;
+    return;
+  }
+  complete(Date.now() >= state.deadline ? 'Время истекло' : 'Завершён учеником');
+};
+
+function canvasToBlobAsync(canvas) {
+  return new Promise(resolve => {
+    if (canvas.toBlob) {
+      canvas.toBlob(blob => resolve(blob), 'image/png');
+    } else {
+      resolve(null);
+    }
+  });
+}
+
+$('copyImg').onclick = async () => {
+  const canvas = $('certCanvas');
+  if (!canvas) return;
+  // Для iOS Safari важно передать Promise в ClipboardItem синхронно внутри клика
+  if (navigator.clipboard && window.ClipboardItem) {
+    try {
+      const item = new ClipboardItem({ 'image/png': canvasToBlobAsync(canvas) });
+      await navigator.clipboard.write([item]);
+      $('sendStatus').textContent = 'Картинка сертификата скопирована в буфер обмена! Вставьте её в чат WhatsApp.';
+      return;
+    } catch (e) {
+      // Переходим к резервному варианту для iOS/Android
+    }
+  }
+  const blob = await canvasToBlobAsync(canvas);
+  if (blob && navigator.share && window.File) {
+    try {
+      const file = new File([blob], 'result.png', { type: 'image/png' });
+      if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Результат теста' });
+        $('sendStatus').textContent = 'Сертификат передан через меню «Поделиться».';
+        return;
+      }
+    } catch (e) {}
+  }
+  $('sendStatus').textContent = 'Браузер не разрешил копирование картинки. Сделайте скриншот сертификата выше.';
+};
+$('modalCancel').onclick = () => { $('confirmModal').hidden = true; };
+$('modalConfirm').onclick = () => {
+  $('confirmModal').hidden = true;
+  complete(Date.now() >= state.deadline ? 'Время истекло' : 'Завершён учеником');
+};
+
+function leave(reason) {
+  if (!state || state.status !== 'active' || away) return;
+  if (Date.now() >= state.deadline) { complete('Время истекло'); return; }
+  away = true;
+  state.away = true;
+  state.leaves++;
+  state.events.push({ at: new Date().toISOString(), reason });
+  save();
+  $('leaves').textContent = state.leaves;
+}
+function back() {
+  if (state && state.status === 'active' && !document.hidden && document.hasFocus()) {
+    away = false;
+    state.away = false;
+    save();
+    updateTimer();
+  }
+}
+
+document.addEventListener('visibilitychange', () => document.hidden ? leave('Вкладка скрыта') : back());
+window.addEventListener('blur', () => leave('Потеря фокуса окна'));
+window.addEventListener('focus', back);
+window.addEventListener('pagehide', () => leave('Покинул или обновил страницу'));
+window.addEventListener('pageshow', () => { back(); updateTimer(); });
+
+// Блокировка копирования, вырезания и контекстного меню во время теста
+const isQuizActive = () => Boolean(state && state.status === 'active' && !$('quiz').hidden);
+['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach(evt => {
+  document.addEventListener(evt, e => {
+    if (isQuizActive()) e.preventDefault();
+  });
+});
+document.addEventListener('keydown', e => {
+  if (!isQuizActive()) return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 'u', 's', 'p'].includes(k)) {
+    e.preventDefault();
+  }
+});
+
+function complete(reason) {
+  if (!state || state.status !== 'active') return;
+  state.status = 'finished';
+  state.reason = reason;
+  state.end = Math.min(Date.now(), state.deadline);
+  save();
+  clearInterval(tick);
+  showResult();
+}
+
+function calc() {
+  const Q = currentQ();
+  let correct = state.answers.reduce((n, a, i) => n + (a === Q[i][2] ? 1 : 0), 0);
+  let raw = correct * 1;
+  let penalty = state.attempt > 1 ? 1 : 0;
+  return {
+    correct,
+    raw,
+    penalty,
+    score: Math.max(0, raw - penalty),
+    answered: state.answers.filter(x => x !== null).length,
+    elapsed: time((state.end || state.deadline) - state.start)
+  };
+}
+
+function computeCheckCode(st, r) {
+  const payload = [
+    norm(st.name),
+    fmt(r.score),
+    r.correct,
+    r.answered,
+    st.attempt,
+    r.penalty,
+    st.leaves,
+    st.end || st.deadline,
+    st.reason || ''
+  ].join('|');
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < payload.length; i++) {
+    const ch = payload.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 = Math.imul(h2 ^ ch, 0x85ebca6b) + i;
+  }
+  const part1 = ((h1 >>> 0).toString(16).toUpperCase()).padStart(8, '0').slice(-4);
+  const part2 = ((h2 >>> 0).toString(16).toUpperCase()).padStart(8, '0').slice(-4);
+  return `CHK-${part1}-${part2}`;
+}
+
+function drawCertificate() {
+  const canvas = $('certCanvas');
+  if (!canvas || !state) return;
+  const W = 900, H = 620;
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  // Полифилл roundRect для старых версий iOS Safari и Android-браузеров
+  if (!ctx.roundRect) {
+    ctx.roundRect = function (x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      this.moveTo(x + rr, y);
+      this.arcTo(x + w, y, x + w, y + h, rr);
+      this.arcTo(x + w, y + h, x, y + h, rr);
+      this.arcTo(x, y + h, x, y, rr);
+      this.arcTo(x, y, x + w, y, rr);
+      this.closePath();
+      return this;
+    };
+  }
+  const r = calc();
+  const code = computeCheckCode(state, r);
+  const finishDate = new Date(state.end || state.deadline).toLocaleString('ru-RU');
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0c1633');
+  bg.addColorStop(0.55, '#15254a');
+  bg.addColorStop(1, '#1e193f');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.strokeStyle = 'rgba(82, 213, 255, 0.08)';
+  ctx.lineWidth = 1;
+  for (let x = -H; x < W + H; x += 28) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H, H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + H, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.rotate(-0.28);
+  ctx.fillStyle = 'rgba(255, 211, 107, 0.07)';
+  ctx.font = '700 22px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.textAlign = 'center';
+  const wmText = `${code}  •  ${state.name}  •  ${fmt(r.score)} / 10`;
+  for (let y = -420; y <= 420; y += 95) {
+    for (let x = -550; x <= 550; x += 480) {
+      ctx.fillText(wmText, x, y);
+    }
+  }
+  ctx.restore();
+
+  ctx.strokeStyle = '#52d5ff';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(18, 18, W - 36, H - 36);
+  ctx.strokeStyle = 'rgba(189, 160, 255, 0.5)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(26, 26, W - 52, H - 52);
+
+  ctx.fillStyle = '#52d5ff';
+  ctx.font = '800 18px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText('БИОЛОГИЯ · 8 КЛАСС', 56, 74);
+
+  ctx.fillStyle = '#f2f6ff';
+  ctx.font = '800 32px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText('Состав и функции крови', 56, 114);
+
+  ctx.fillStyle = '#b6c5df';
+  ctx.font = '600 16px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText('УЧЕНИК:', 56, 160);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 26px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText(state.name, 56, 194);
+
+  ctx.fillStyle = 'rgba(16, 28, 54, 0.9)';
+  ctx.strokeStyle = '#70e8ba';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(620, 56, 224, 138, 16);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#b6c5df';
+  ctx.font = '700 14px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('ИТОГОВЫЙ БАЛЛ', 732, 86);
+  ctx.fillStyle = '#70e8ba';
+  ctx.font = '800 46px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText(`${fmt(r.score)} / 10`, 732, 145);
+  ctx.fillStyle = '#ffd36b';
+  ctx.font = '700 14px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText(`из 10,0 возможных`, 732, 174);
+  ctx.textAlign = 'left';
+
+  ctx.strokeStyle = 'rgba(105, 125, 171, 0.45)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(56, 220); ctx.lineTo(844, 220); ctx.stroke();
+
+  const infoRows = [
+    ['Правильные ответы:', `${r.correct} / 10`],
+    ['Дано ответов:', `${r.answered} / 10`],
+    ['Номер попытки:', String(state.attempt)],
+    ['Штраф за повтор:', `−${fmt(r.penalty)}`],
+    ['Затрачено времени:', r.elapsed],
+    ['Уходы / потеря фокуса:', String(state.leaves)],
+    ['Признаки поиска:', state.leaves ? 'Есть (по уходам)' : 'Не зафиксированы'],
+    ['Причина завершения:', state.reason]
+  ];
+  let sy = 266;
+  infoRows.forEach(([label, value], idx) => {
+    const colX = idx % 2 === 0 ? 56 : 472;
+    const rowY = sy + Math.floor(idx / 2) * 62;
+    ctx.fillStyle = 'rgba(13, 25, 50, 0.72)';
+    ctx.strokeStyle = 'rgba(65, 84, 129, 0.5)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(colX, rowY - 28, 372, 48, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#b6c5df';
+    ctx.font = '500 15px system-ui, -apple-system, Segoe UI, sans-serif';
+    ctx.fillText(label, colX + 14, rowY + 2);
+    ctx.fillStyle = idx === 5 && state.leaves > 0 ? '#ff8ba0' : '#f2f6ff';
+    ctx.font = '700 16px system-ui, -apple-system, Segoe UI, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(value, colX + 358, rowY + 2);
+    ctx.textAlign = 'left';
+  });
+
+  ctx.fillStyle = 'rgba(11, 20, 45, 0.92)';
+  ctx.strokeStyle = '#ffd36b';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(56, 512, 788, 66, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#b6c5df';
+  ctx.font = '600 14px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText(`Завершено: ${finishDate}`, 76, 540);
+  ctx.fillStyle = '#92a8d1';
+  ctx.font = '500 13px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText('Защищённый сертификат результата', 76, 562);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#b6c5df';
+  ctx.font = '600 13px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText('ПРОВЕРОЧНЫЙ КОД', 824, 536);
+  ctx.fillStyle = '#ffd36b';
+  ctx.font = '800 22px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText(code, 824, 562);
+  ctx.textAlign = 'left';
+}
+
+function rows() {
+  let r = calc();
+  let code = computeCheckCode(state, r);
+  return [
+    ['Проверочный код', code],
+    ['Правильные ответы', r.correct + ' / 10'],
+    ['Дано ответов', r.answered + ' / 10'],
+    ['Баллы до штрафа', fmt(r.raw) + ' / 10'],
+    ['Номер попытки', String(state.attempt)],
+    ['Штраф за повторную попытку', '−' + fmt(r.penalty)],
+    ['Уходы / потеря фокуса', String(state.leaves)],
+    ['Признаки возможного поиска', state.leaves ? 'Есть (по уходам)' : 'Не зафиксированы'],
+    ['Факт интернет-поиска', 'Не определяется'],
+    ['Затрачено времени', r.elapsed]
+  ];
+}
+
+function showResult() {
+  clearInterval(tick);
+  show('result');
+  let r = calc();
+  let code = computeCheckCode(state, r);
+  $('resultName').textContent = state.name;
+  $('score').textContent = fmt(r.score) + ' / 10';
+  $('reason').textContent = state.reason;
+  $('checkCodeText').textContent = code;
+  drawCertificate();
+
+  $('report').innerHTML = '';
+  rows().forEach(([a, b]) => {
+    let d = document.createElement('div');
+    let l = document.createElement('span');
+    let v = document.createElement('strong');
+    l.textContent = a;
+    v.textContent = b;
+    d.appendChild(l);
+    d.appendChild(v);
+    $('report').appendChild(d);
+  });
+
+  $('log').innerHTML = '';
+  if (!state.events.length) {
+    $('log').textContent = 'Уходы не зафиксированы.';
+  }
+  state.events.forEach((v, i) => {
+    let p = document.createElement('p');
+    p.textContent = `${i + 1}. ${new Date(v.at).toLocaleTimeString('ru-RU')} — ${v.reason}`;
+    $('log').appendChild(p);
+  });
+}
+
+$('retry').onclick = () => {
+  del(ACTIVE);
+  $('student').value = '';
+  if (state && state.teacher) $('teacher').value = '+' + state.teacher;
+  state = null;
+  key = null;
+  away = false;
+  $('storageWarning').textContent = '';
+  show('welcome');
+};
+
+// Восстановление активной или завершённой сессии при перезагрузке страницы
+const active = get(ACTIVE);
+if (typeof active === 'string' && active.startsWith(PREFIX)) {
+  let s = get(active);
+  if (s && Array.isArray(s.answers) && s.answers.length === QUIZ_SIZE) {
+    key = active;
+    state = s;
+    if (state.status === 'active') {
+      if (Date.now() >= state.deadline) complete('Время истекло');
+      else resume();
+    } else {
+      showResult();
+    }
+  }
+}
+
+// Тематическая SVG-графика (пульсовая волна и клетки крови)
+try {
+  const ns = 'http://www.w3.org/2000/svg';
+  const g = $('bloodArt');
+  const pulsePath = document.createElementNS(ns, 'path');
+  pulsePath.setAttribute('d', 'M 0 48 L 110 48 L 130 48 L 145 20 L 160 72 L 176 12 L 194 64 L 210 48 L 280 48 L 310 48 L 324 28 L 338 66 L 352 16 L 368 60 L 382 48 L 490 48 L 510 48 L 526 22 L 542 70 L 558 14 L 574 62 L 590 48 L 720 48');
+  pulsePath.setAttribute('fill', 'none');
+  pulsePath.setAttribute('stroke', 'url(#pulseGrad)');
+  pulsePath.setAttribute('stroke-width', '4.5');
+  pulsePath.setAttribute('stroke-linecap', 'round');
+  pulsePath.setAttribute('stroke-linejoin', 'round');
+  g.appendChild(pulsePath);
+
+  const cells = [
+    { x: 65, y: 30, r: 12, c: '#ff8ba0', o: 0.8 },
+    { x: 245, y: 26, r: 10, c: '#c195ff', o: 0.75 },
+    { x: 435, y: 62, r: 13, c: '#ff8ba0', o: 0.7 },
+    { x: 455, y: 24, r: 8, c: '#56d8ff', o: 0.85 },
+    { x: 645, y: 30, r: 14, c: '#ff8ba0', o: 0.8 },
+    { x: 685, y: 62, r: 9, c: '#70e8ba', o: 0.75 }
+  ];
+  cells.forEach(cell => {
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', cell.x);
+    c.setAttribute('cy', cell.y);
+    c.setAttribute('r', cell.r);
+    c.setAttribute('fill', 'none');
+    c.setAttribute('stroke', cell.c);
+    c.setAttribute('stroke-width', '3.5');
+    c.setAttribute('opacity', cell.o);
+    g.appendChild(c);
+
+    const inner = document.createElementNS(ns, 'circle');
+    inner.setAttribute('cx', cell.x);
+    inner.setAttribute('cy', cell.y);
+    inner.setAttribute('r', cell.r * 0.4);
+    inner.setAttribute('fill', cell.c);
+    inner.setAttribute('opacity', cell.o * 0.45);
+    g.appendChild(inner);
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
